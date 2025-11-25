@@ -1,0 +1,32 @@
+<mat-expansion-panel class="panel">
+  <mat-expansion-panel-header class="panel-header">
+    <mat-panel-title class="panel-header-title">
+      GitHub Integration
+    </mat-panel-title>
+    <mat-panel-description class="panel-header-description">
+      <div class="icon-status-container" *ngIf="mainService.integration">
+        <mat-icon style="color: green;">check_circle</mat-icon>
+        Connected on {{ mainService.integration.linkedAt | date:'medium' }}
+      </div>
+      <div class="icon-status-container" *ngIf="!mainService.integration">
+        <mat-icon style="color: red;">cancel</mat-icon>
+        Not Connected
+      </div>
+      <button *ngIf="!mainService.integration" type="button" mat-raised-button color="primary" (click)="connect()">
+        Connect
+      </button>
+      <div class="loader" *ngIf="resyncLoader">
+        <mat-spinner diameter="24"></mat-spinner>
+        <span>Syncing data</span>
+      </div>
+    </mat-panel-description>
+  </mat-expansion-panel-header>
+
+  <div class="panel-content" *ngIf="mainService.integration">
+    <span> {{ mainService.integration?.user?.login }}</span>
+    <div class="panel-content-buttons" *ngIf="!resyncLoader">
+      <button type="button" mat-button (click)="resync()">Re-sync Integration</button>
+      <button type="button" mat-button color="warn" (click)="remove()" *ngIf="mainService.integration">Remove Integration</button>
+    </div>
+  </div>
+</mat-expansion-panel>

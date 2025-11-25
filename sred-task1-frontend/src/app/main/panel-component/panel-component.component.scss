@@ -1,0 +1,43 @@
+.panel {
+
+    &-header{
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+
+        &-title{
+            font-weight: bold;
+        }
+
+        &-description{
+            display:flex;
+            align-items: center;
+            justify-content: space-between;
+
+            gap: 6px;
+
+            .icon-status-container{
+                display:flex;
+                align-items: center;
+                gap:6px;
+            }
+        }
+    }
+
+    &-content{
+        display:flex;
+        justify-content: space-between;
+        align-items: center;
+
+        &-buttons{
+            display:flex;
+            gap:12px;
+        }
+    }
+}
+
+.loader{
+    display:flex;
+    align-items: center;
+    gap:6px;
+}

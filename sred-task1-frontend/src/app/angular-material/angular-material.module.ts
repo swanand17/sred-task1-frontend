@@ -23,6 +23,9 @@ import { MatChipsModule } from '@angular/material/chips';
 import { MatSnackBarModule } from '@angular/material/snack-bar';
 import { MatTableModule } from '@angular/material/table';
 import { MatTooltipModule } from '@angular/material/tooltip';
+import { MatExpansionModule } from '@angular/material/expansion';
+import { MatProgressSpinnerModule } from '@angular/material/progress-spinner';
+
 
 const MaterialModules = [
   MatCardModule,
@@ -47,6 +50,8 @@ const MaterialModules = [
   MatSnackBarModule,
   MatTableModule,
   MatTooltipModule,
+  MatExpansionModule,
+  MatProgressSpinnerModule
 ]
 
 @NgModule({

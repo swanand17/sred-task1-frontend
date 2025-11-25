@@ -1,0 +1,49 @@
+<div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+  <mat-form-field>
+    <mat-label>Active Integration</mat-label>
+    <mat-select [(value)]="activeIntegration">
+      <mat-option value="github">GitHub</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Entity</mat-label>
+    <mat-select [(value)]="selectedCollection" (selectionChange)="onCollectionChange()">
+      <mat-option *ngFor="let c of collections" [value]="c.name">{{ c.label }}</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <mat-form-field style="flex:1">
+    <input matInput placeholder="Global search" [formControl]="searchFC">
+  </mat-form-field>
+
+  <mat-form-field>
+    <mat-label>Page size</mat-label>
+    <mat-select [(value)]="limit" (selectionChange)="onPageSizeChanged()">
+      <mat-option [value]="10">10</mat-option>
+      <mat-option [value]="25">25</mat-option>
+      <mat-option [value]="50">50</mat-option>
+      <mat-option [value]="100">100</mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <button mat-button (click)="refresh()">Search</button>
+</div>
+
+<ag-grid-angular
+  class="ag-theme-alpine"
+  style="width: 100%; height: 600px;"
+  [columnDefs]="columnDefs"
+  [defaultColDef]="defaultColDef"
+  [rowModelType]="'infinite'"
+  [pagination]="true"
+  [paginationPageSize]="limit"
+  [cacheBlockSize]="limit"
+  [paginationPageSizeSelector]="false"
+  [infiniteInitialRowCount]="1"
+  (gridReady)="onGridReady($event)">
+</ag-grid-angular>
+
+<div style="margin-top:8px; font-weight:500">
+  Total records: {{ total }}
+</div>
