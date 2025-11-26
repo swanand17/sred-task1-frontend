@@ -31,11 +31,15 @@ export class AgGridViewComponent implements OnDestroy {
   columnDefs: ColDef[] = [];
   defaultColDef: ColDef = {
     sortable: true,
-    filter: true,
+    // filter: true,
     resizable: true,
     flex: 1,
     width: 200,  
     minWidth: 120,
+    filter:'agTextColumnFilter',
+    filterParams: {
+      maxNumConditions: 1
+    }
   };
 
   constructor(private mainService: MainService) {
@@ -167,8 +171,12 @@ export class AgGridViewComponent implements OnDestroy {
     this.columnDefs = Array.from(keys).map((key) => ({
       field: key,
       sortable: true,
-      filter: true,
+      // filter: true,
       resizable: true,
+      filter:'agTextColumnFilter',
+      filterParams: {
+        maxNumConditions: 1, 
+      }
     }));
   }
 }
